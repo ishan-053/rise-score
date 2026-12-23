@@ -265,6 +265,69 @@
         </div>
         <!-- END OF TWO-COLUMN GRID -->
 
+        <section class="mt-10 rounded-2xl border border-white/10 bg-[#102D50] p-6 sm:p-8">
+            <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                <div>
+                    <h3 class="text-2xl font-bold">Recruitment applications</h3>
+                    <p class="mt-2 text-sm text-white/50">
+                        <%= applications.length %> application<%= applications.length === 1 ? "" : "s" %> received.
+                        Form is <span id="recruitmentStateLabel" class="<%= recruitmentOpen ? "text-green-400" : "text-red-400" %> font-semibold"><%= recruitmentOpen ? "open" : "closed" %></span>.
+                    </p>
+                </div>
+                <button id="recruitmentToggle" type="button"
+                    class="rounded-xl bg-orange-500 px-5 py-3 font-bold transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50">
+                    <%= recruitmentOpen ? "Close applications" : "Reopen applications" %>
+                </button>
+            </div>
+            <div id="recruitmentMessage" class="mt-4 hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+
+            <% if (applications.length === 0) { %>
+                <p class="mt-8 rounded-xl border border-white/10 bg-[#06172D] p-5 text-sm text-white/50">
+                    Applications will appear here when students submit the form.
+                </p>
+            <% } else { %>
+                <div class="mt-8 space-y-3">
+                    <% applications.forEach(application => { %>
+                        <details class="rounded-xl border border-white/10 bg-[#06172D] p-5">
+                            <summary class="cursor-pointer list-none">
+                                <span class="font-bold"><%= application.name %></span>
+                                <span class="ml-2 text-sm text-white/50"><%= application.preferred_team %> · <%= new Date(application.created_at).toLocaleString() %></span>
+                            </summary>
+                            <div class="mt-5 grid gap-4 border-t border-white/10 pt-5 text-sm sm:grid-cols-2">
+                                <div>
+                                    <p class="text-white/50">Contact</p>
+                                    <a class="mt-1 block text-riseOrange hover:underline" href="mailto:<%= application.email %>"><%= application.email %></a>
+                                    <a class="block text-riseOrange hover:underline" href="tel:<%= application.phone %>"><%= application.phone %></a>
+                                </div>
+                                <div>
+                                    <p class="text-white/50">Education</p>
+                                    <p class="mt-1"><%= application.college %> · <%= application.department %> · <%= application.study_year %></p>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <p class="text-white/50">Skills</p>
+                                    <p class="mt-1 whitespace-pre-wrap"><%= application.skills %></p>
+                                </div>
+                                <% if (application.experience) { %>
+                                    <div class="sm:col-span-2">
+                                        <p class="text-white/50">Experience</p>
+                                        <p class="mt-1 whitespace-pre-wrap"><%= application.experience %></p>
+                                    </div>
+                                <% } %>
+                                <div class="sm:col-span-2">
+                                    <p class="text-white/50">Why they want to join</p>
+                                    <p class="mt-1 whitespace-pre-wrap"><%= application.motivation %></p>
+                                </div>
+                                <% if (application.linkedin_url) { %>
+                                    <div class="sm:col-span-2">
+                                        <a class="text-riseOrange hover:underline" href="<%= application.linkedin_url %>" target="_blank" rel="noopener noreferrer">View LinkedIn / portfolio</a>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </details>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
 
         <!-- Dashboard -->
 
@@ -518,6 +581,60 @@
         const app = initializeApp(firebaseConfig);
 
         const auth = getAuth(app);
+
+        const recruitmentToggle =
+            document.getElementById("recruitmentToggle");
+
+        const recruitmentMessage =
+            document.getElementById("recruitmentMessage");
+
+        const recruitmentStateLabel =
+            document.getElementById("recruitmentStateLabel");
+
+        let recruitmentIsOpen = <%- JSON.stringify(recruitmentOpen) %>;
+
+        recruitmentToggle.addEventListener("click", async () => {
+            const user = auth.currentUser;
+            if (!user) {
+                recruitmentMessage.textContent = "You are not logged in.";
+                recruitmentMessage.className = "mt-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400";
+                return;
+            }
+
+            recruitmentToggle.disabled = true;
+            try {
+                const idToken = await user.getIdToken(true);
+                const response = await fetch("/api/recruitment/status", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + idToken
+                    },
+                    body: JSON.stringify({ is_open: !recruitmentIsOpen })
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || "Failed to update recruitment status");
+                }
+
+                recruitmentIsOpen = result.isOpen;
+                recruitmentToggle.textContent = recruitmentIsOpen ? "Close applications" : "Reopen applications";
+                recruitmentStateLabel.textContent = recruitmentIsOpen ? "open" : "closed";
+                recruitmentStateLabel.className = recruitmentIsOpen
+                    ? "text-green-400 font-semibold"
+                    : "text-red-400 font-semibold";
+                recruitmentMessage.textContent = recruitmentIsOpen
+                    ? "Applications are now open."
+                    : "Applications are now closed. New submissions are blocked.";
+                recruitmentMessage.className = "mt-4 rounded-xl bg-green-500/10 px-4 py-3 text-sm text-green-400";
+            } catch (error) {
+                console.error("Recruitment status update error:", error);
+                recruitmentMessage.textContent = error.message;
+                recruitmentMessage.className = "mt-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400";
+            } finally {
+                recruitmentToggle.disabled = false;
+            }
+        });
 
         const logoutButton =
             document.getElementById("logoutButton");
