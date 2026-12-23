@@ -187,6 +187,60 @@ app.post("/api/recruitment/status", verifyToken, async (req, res) => {
     }
 });
 
+app.get("/api/recruitment-applications/export", verifyToken, async (req, res) => {
+    try {
+        const result = await pool.query(`
+            SELECT id, name, email, phone, college, department, study_year,
+                   preferred_team, skills, experience, linkedin_url, motivation,
+                   privacy_consent, application_status, created_at
+            FROM recruitment_applications
+            ORDER BY created_at DESC
+        `);
+        const columns = [
+            ["id", "Application ID"],
+            ["name", "Name"],
+            ["email", "Email"],
+            ["phone", "Phone"],
+            ["college", "College"],
+            ["department", "Department / Course"],
+            ["study_year", "Year of Study"],
+            ["preferred_team", "Area of Interest"],
+            ["skills", "Skills"],
+            ["experience", "Relevant Experience"],
+            ["linkedin_url", "LinkedIn / Portfolio"],
+            ["motivation", "Motivation"],
+            ["privacy_consent", "Contact Consent"],
+            ["application_status", "Status"],
+            ["created_at", "Submitted At"]
+        ];
+        const escapeCsvCell = value => {
+            let text = value instanceof Date
+                ? value.toISOString()
+                : String(value ?? "");
+            if (/^[\t\r\n ]*[=+\-@]/.test(text)) {
+                text = "'" + text;
+            }
+            return `"${text.replace(/"/g, '""')}"`;
+        };
+        const lines = [
+            columns.map(([, label]) => escapeCsvCell(label)).join(","),
+            ...result.rows.map(application =>
+                columns.map(([key]) => escapeCsvCell(application[key])).join(",")
+            )
+        ];
+
+        res.setHeader("Content-Type", "text/csv; charset=utf-8");
+        res.setHeader(
+            "Content-Disposition",
+            'attachment; filename="rise-recruitment-applications.csv"'
+        );
+        res.send("\uFEFF" + lines.join("\r\n"));
+    } catch (error) {
+        console.error("Recruitment export error:", error);
+        res.status(500).json({ error: "Failed to export recruitment applications" });
+    }
+});
+
 
 
 app.get("/test-db", async (req, res) => {

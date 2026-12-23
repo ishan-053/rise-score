@@ -207,108 +207,51 @@
            border-b border-blue-950/70">
 
         <div class="mx-auto flex max-w-7xl items-center
-               justify-between px-6 py-4">
+               justify-between px-4 py-4 sm:px-6">
 
-            <!-- LOGO -->
-
-            <a href="/" class="flex items-center gap-3">
-
-                <img src="/images/logo.jpeg" alt="Rise-Score Logo" class="h-11 w-11 rounded-lg
-               object-contain">
-
-
-
+            <a href="/" class="flex shrink-0 items-center gap-3">
+                <img src="/images/logo.jpeg" alt="Rise-Score Logo"
+                    class="h-11 w-11 rounded-lg object-contain">
+                <span>
+                    <span class="block text-xl font-extrabold tracking-tight">
+                        <span class="text-slate-100">Rise-</span>
+                        <span class="orange-text">Score</span>
+                    </span>
+                    <span class="block text-[9px] font-medium tracking-[0.25em] text-blue-300">
+                        RISE & RECRUIT
+                    </span>
+                </span>
             </a>
 
-            <div>
-
-                <div class="text-xl font-extrabold
-                           tracking-tight">
-
-                    <span class="text-slate-100">
-                        Rise-
-                    </span>
-
-                    <span class="orange-text">
-                        Score
-                    </span>
-
-                </div>
-
-                <div class="text-[9px] font-medium
-                           tracking-[0.25em]
-                           text-blue-300">
-
-                    RISE & RECRUIT
-
-                </div>
-
-            </div>
-
-            </a>
-
-
-            <!-- NAV -->
-
-            <nav class="hidden items-center gap-10
-                   md:flex">
-
-                <a href="/" class="border-b-2 border-orange
-                       pb-2 font-semibold
-                       text-orange">
-
+            <nav class="hidden items-center gap-6 lg:flex">
+                <a href="/" class="border-b-2 border-orange pb-2 text-sm font-semibold text-orange">
                     Home
-
                 </a>
-
-                <a href="/score" class="pb-2 font-medium
-                       text-slate-300 transition
-                       hover:text-blue-400">
-
+                <a href="/score" class="pb-2 text-sm font-medium text-slate-300 transition hover:text-blue-400">
                     Leaderboard
-
                 </a>
-
-                <a href="/recruitment" class="pb-2 font-medium
-                       text-slate-300 transition
-                       hover:text-blue-400">
-
+                <a href="#club" class="pb-2 text-sm font-medium text-slate-300 transition hover:text-blue-400">
+                    About the Club
+                </a>
+                <a href="#coordinators" class="pb-2 text-sm font-medium text-slate-300 transition hover:text-blue-400">
+                    Coordinators
+                </a>
+                <a href="/recruitment" class="pb-2 text-sm font-medium text-slate-300 transition hover:text-blue-400">
                     Recruitment
-
                 </a>
+            </nav>
 
-                <!-- <a href="#about" class="pb-2 font-medium
-                       text-slate-300 transition
-                       hover:text-blue-400">
-
-                    About
-
-                </a> -->
-
-                <!--  <a href="#contact" class="pb-2 font-medium
-                       text-slate-300 transition
-                       hover:text-blue-400">
-
-                    Contact
-
+            <div class="flex shrink-0 items-center gap-3">
+                <a href="#coordinators" class="text-sm font-semibold text-slate-300 transition hover:text-orange lg:hidden">
+                    Team
                 </a>
-
-            </nav>      -->
-
-
-                <!-- LOGIN -->
-
-                <a href="/head/login" class="hidden rounded-xl
-                   border border-blue-500/60
-                   bg-blue-600/10 px-5 py-2.5
-                   font-semibold text-slate-100
-                   transition hover:border-orange
-                   hover:bg-orange/10
-                   md:block">
-
-                    &nbsp; Head Login
-
+                <a href="/recruitment" class="rounded-lg border border-orange px-3 py-2 text-sm font-semibold text-orange transition hover:bg-orange/10 lg:hidden">
+                    Apply
                 </a>
+                <a href="/head/login" class="hidden rounded-xl border border-blue-500/60 bg-blue-600/10 px-5 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-orange hover:bg-orange/10 lg:inline-flex">
+                    Head Login
+                </a>
+            </div>
 
         </div>
 
@@ -390,10 +333,10 @@
 
                     <!-- BUTTONS -->
 
-                    <div class="mt-9 flex flex-wrap gap-4">
+                    <div class="mt-9 flex flex-wrap items-center gap-4">
 
 
-                        <a href="/score" class="rounded-xl
+                        <a href="/score" class="inline-flex items-center justify-center gap-2 rounded-xl
                                bg-blue-600
                                px-7 py-3.5
                                font-bold text-white
@@ -403,12 +346,11 @@
                                hover:-translate-y-1
                                hover:bg-blue-500">
 
-                            &nbsp; Go to Leaderboard
-                            <span class="ml-2">→</span>
+                            Go to Leaderboard →
 
                         </a>
 
-                        <a href="/recruitment" class="rounded-xl
+                        <a href="/recruitment" class="inline-flex items-center justify-center gap-2 rounded-xl
                                border border-orange
                                bg-orange/5
                                px-7 py-3.5
@@ -417,23 +359,7 @@
                                hover:-translate-y-1
                                hover:bg-orange/10">
 
-                            Apply to join
-                            <span class="ml-2">→</span>
-
-                        </a>
-
-
-                        <a href="/head/login" class="rounded-xl
-                               border border-orange
-                               bg-orange/5
-                               px-7 py-3.5
-                               font-bold text-orange
-                               transition
-                               hover:-translate-y-1
-                               hover:bg-orange/10">
-
-                            &nbsp; Head Login
-                            <span class="ml-2">→</span>
+                            Apply to join →
 
                         </a>
 
@@ -607,6 +533,94 @@
 
             </div>
 
+        </section>
+
+
+        <section id="club" class="border-t border-blue-950/60 bg-[#03102D] px-6 py-20">
+            <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+                <div>
+                    <p class="text-sm font-bold tracking-[0.18em] text-orange">
+                        ABOUT RISE & RECRUIT
+                    </p>
+                    <h2 class="mt-3 text-3xl font-bold sm:text-4xl">
+                        Build skills. Make an impact.
+                        <span class="text-blue-400">Rise together.</span>
+                    </h2>
+                    <div class="section-line mt-5 h-1 w-12 rounded-full"></div>
+                    <p class="mt-6 max-w-2xl leading-8 text-blue-100/70">
+                        Rise & Recruit is our college’s student club associated with the Training & Placement Cell. We support campus placement initiatives and help students prepare for career opportunities through skill development, peer learning, and teamwork.
+                    </p>
+                    <p class="mt-4 max-w-2xl leading-8 text-blue-100/70">
+                        Whether you already have experience or are looking for a place to start, there’s room to get involved and contribute.
+                    </p>
+                    <div class="mt-7 flex flex-wrap gap-3">
+                        <a href="/recruitment" class="inline-flex items-center justify-center rounded-xl bg-orange px-6 py-3 font-bold text-[#07142F] transition hover:-translate-y-1 hover:bg-orange-400">
+                            Apply to join →
+                        </a>
+                        <a href="#coordinators" class="inline-flex items-center justify-center rounded-xl border border-blue-500/50 px-6 py-3 font-bold text-blue-200 transition hover:border-orange hover:text-orange">
+                            Meet the coordinators
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-bg blue-glow rounded-2xl border blue-border p-7 sm:p-9">
+                    <h3 class="text-xl font-bold">Supporting career readiness</h3>
+                    <ul class="mt-6 space-y-5 text-blue-100/70">
+                        <li><span class="mr-3 text-orange">01</span>Support placement initiatives and activities.</li>
+                        <li><span class="mr-3 text-orange">02</span>Build practical skills through teamwork.</li>
+                        <li><span class="mr-3 text-orange">03</span>Help peers prepare for career opportunities.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <%
+            const coordinators = [
+                { name: "Ishan Shinde", role: "President", image: "ishan-shinde.jpeg" },
+                { name: "Shipra Singh", role: "Vice President", image: "shipra-singh.jpeg" },
+                { name: "Preeti Naik", role: "Secretary", image: "preeti-naik.jpeg" },
+                { name: "Shravani Thakur", role: "Treasurer", image: "shravani-thakur.jpeg" },
+                { name: "Archanakumari Ram", role: "Head, Training & Skill Development Committee", image: "archanakumari-ram.jpeg" },
+                { name: "Harshwardhan Patil", role: "Head, Placement Coordination Committee", image: "harshwardhan-patil.jpeg" },
+                { name: "Sidharaj Mathapati", role: "Head, Event Management Committee", image: "sidharaj-mathapati.jpeg" },
+                { name: "Sai Garud", role: "Head, Media & Publicity", image: "sai-garud.jpeg" },
+                { name: "Vrushali Patil", role: "Head, Documentation Committee", image: "vrushali-patil.jpeg" },
+                { name: "Isha Mali", role: "Co-Head, Placement Coordination Committee", image: "isha-mali.jpeg" },
+                { name: "Vaibhavi Khandekar", role: "Co-Head, Event Management Committee", image: "vaibhavi-khandekar.jpeg" },
+                { name: "Vinayak Salunkhe", role: "Co-Head, Media & Publicity", image: "vinayak-salunkhe.jpeg" },
+                { name: "Pranjal Oswal", role: "Co-Head, Documentation Committee", image: "pranjal-oswal.jpeg" }
+            ];
+        %>
+        <section id="coordinators" class="border-t border-blue-950/60 bg-[#020B24] px-6 py-20">
+            <div class="mx-auto max-w-7xl">
+                <div class="mx-auto max-w-3xl text-center">
+                    <p class="text-sm font-bold tracking-[0.18em] text-orange">MEET THE TEAM</p>
+                    <h2 class="mt-3 text-3xl font-bold sm:text-4xl">
+                        The people behind <span class="text-blue-400">Rise & Recruit</span>
+                    </h2>
+                    <p class="mt-4 leading-7 text-blue-100/60">
+                        Meet the coordinators who lead our committees and help make the club’s work possible.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:gap-6">
+                    <% coordinators.forEach(coordinator => { %>
+                        <article class="overflow-hidden rounded-2xl border border-blue-500/20 bg-[#071A3D] p-3 transition hover:-translate-y-1 hover:border-orange/50">
+                            <a href="/images/coordinators/<%= coordinator.image %>" target="_blank" rel="noopener noreferrer"
+                                aria-label="View full profile for <%= coordinator.name %>">
+                                <img src="/images/coordinators/<%= coordinator.image %>"
+                                    alt="<%= coordinator.name %>, <%= coordinator.role %>"
+                                    loading="lazy" decoding="async"
+                                    class="aspect-square w-full rounded-xl object-contain">
+                            </a>
+                            <div class="px-2 pb-2 pt-4">
+                                <h3 class="text-base font-bold text-white sm:text-lg"><%= coordinator.name %></h3>
+                                <p class="mt-1 text-sm leading-6 text-blue-100/60"><%= coordinator.role %></p>
+                            </div>
+                        </article>
+                    <% }) %>
+                </div>
+            </div>
         </section>
 
 
